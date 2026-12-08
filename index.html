@@ -40,7 +40,8 @@
         <p class="small muted"><span class="tbd">要確認</span> 本番では、ここにお店のロゴ画像（黄色の文字）が入ります。</p>
       </div>
       <div class="hero-art">
-        <div class="hero-art-slot">お店のバーガーキャラクターのイラスト<br>（フライ返しに乗った姿）</div>
+        <img src="images/bub_sign_hero_200kb.webp" alt="BUILD UP BURGER の看板">
+
       </div>
     </div>
   </section>
@@ -191,5 +192,22 @@
   <p class="small"><a href="https://www.instagram.com/build_up_burger/" target="_blank" rel="noopener">Instagram @build_up_burger</a></p>
 </footer>
 
+<script>
+  // 画像列の幅を「文章の高さ × 画像の縦横比」にして、画像の高さを文章に合わせる
+  (function () {
+    var body = document.querySelector('.hero-text');
+    var img = document.querySelector('.hero-art img');
+    var mobile = window.matchMedia('(max-width: 800px)');
+    function fit() {
+      var hero = body.parentElement;
+      if (mobile.matches || !img.naturalHeight) { hero.style.removeProperty('--photo-w'); return; }
+      hero.style.setProperty('--photo-w', (body.offsetHeight * img.naturalWidth / img.naturalHeight) + 'px');
+    }
+    new ResizeObserver(fit).observe(body);
+    mobile.addEventListener('change', fit);
+    img.addEventListener('load', fit);
+    fit();
+  })();
+</script>
 </body>
 </html>
