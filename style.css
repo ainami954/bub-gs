@@ -180,7 +180,7 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 }
 .site-logo img {
   display: block;
-  height: 52px;
+  height: 60px;
   width: auto;
 }
 .site-nav {
@@ -445,7 +445,7 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 /* ---------- スマートフォン ---------- */
 @media (max-width: 520px) {
   .site-header .container { padding: 0 var(--space-4); }
-  .site-logo img { height: 40px; }
+  .site-logo img { height: 46px; }
   .site-nav { gap: 0 12px; font-size: 12.5px; letter-spacing: 0.08em; }
   .section { padding: 64px var(--space-6); }
   .headline { font-size: 32px; line-height: 40px; }
