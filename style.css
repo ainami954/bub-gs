@@ -1,0 +1,449 @@
+@charset "utf-8";
+
+/* =========================================================
+   BUILD UP BURGER — デザインシステム「Build Up Burger」準拠
+   ========================================================= */
+
+:root {
+  /* 色（Daylight テーマ） */
+  --surface: #f0ebe0;
+  --surface-kraft: #dcc9b3;
+  --ink: #231a15;
+  --ink-muted: #574132;
+  --line: #8d735b;
+  --sign-red: #a42616;
+  --enamel-green: #245837;
+  --logo-yellow: #fdd202;
+  --bun-orange: #f49222;
+  --mustard: #e7c459;
+  --rust: #c87949;
+  --teal: #78b3a8;
+  --on-sign: #f0ebe0;
+
+  /* 書体 */
+  --font-display: "Oswald", "Zen Kaku Gothic New", "Arial Narrow", sans-serif;
+  --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
+
+  /* 余白（8px グリッド） */
+  --space-2: 8px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-12: 48px;
+
+  /* 角 */
+  --radius-none: 0;
+  --radius-sm: 4px;
+  --radius-disc: 9999px;
+}
+
+/* ---------- ベース ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 28px;
+  font-feature-settings: "palt" 1;
+}
+h1, h2, h3, p, ul { margin: 0; }
+a { color: var(--sign-red); }
+a:hover { color: var(--ink); }
+a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.container { max-width: 1080px; margin: 0 auto; }
+.container-narrow { max-width: 1000px; margin: 0 auto; }
+
+/* ---------- 文字スタイル ---------- */
+.eyebrow {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 16px;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+}
+.headline {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 44px;
+}
+.title { font-size: 22px; line-height: 32px; font-weight: 700; }
+.small { font-size: 13px; line-height: 20px; font-weight: 500; }
+.muted { color: var(--ink-muted); }
+.nb { display: inline-block; }
+
+/* ---------- 部品 ---------- */
+.tbd {
+  display: inline-block;
+  padding: 0 var(--space-2);
+  background: var(--teal);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+}
+.tag {
+  display: inline-block;
+  padding: 4px 12px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 700;
+}
+.cash-only {
+  display: inline-block;
+  background: var(--mustard);
+  color: var(--ink);
+  padding: var(--space-2) var(--space-4);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 24px;
+  letter-spacing: 0.04em;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--space-12);
+  padding: 0 var(--space-6);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+}
+.btn-primary { background: var(--sign-red); color: var(--on-sign); }
+.btn-primary:hover { background: #861e11; color: var(--on-sign); }
+.btn-secondary {
+  background: var(--enamel-green);
+  color: var(--on-sign);
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+.btn-secondary:hover { background: #1b442a; color: var(--on-sign); }
+.photo-slot {
+  aspect-ratio: 4 / 3;
+  background: var(--surface-kraft);
+  border: 2px dashed var(--ink-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-4);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+/* ---------- サンプル表示の帯 ---------- */
+.sample-bar {
+  background: var(--ink);
+  color: var(--on-sign);
+  font-size: 13px;
+  line-height: 20px;
+  text-align: center;
+  padding: var(--space-2) var(--space-4);
+}
+
+/* ---------- ヘッダー ---------- */
+.site-header { background: var(--enamel-green); color: var(--on-sign); }
+.site-header .container {
+  padding: 0 var(--space-6);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--space-6);
+}
+.site-logo,
+.site-nav a {
+  color: var(--on-sign);
+  text-decoration: none;
+  min-height: var(--space-12);
+  display: flex;
+  align-items: center;
+}
+.site-logo {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.site-nav {
+  display: flex;
+  gap: 0 20px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+}
+.site-nav a:hover { color: var(--mustard); }
+
+/* ---------- ヒーロー ---------- */
+.hero { padding: var(--space-12) var(--space-6); }
+.hero .container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+  gap: var(--space-12);
+  align-items: center;
+}
+.hero-text { display: flex; flex-direction: column; gap: var(--space-4); }
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(52px, 9vw, 72px);
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+}
+.hero-tags { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.hero-art {
+  background: var(--logo-yellow);
+  aspect-ratio: 4 / 3;
+  padding: var(--space-6);
+  display: flex;
+}
+.hero-art-slot {
+  flex: 1;
+  border: 2px dashed var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-4);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+/* ---------- 営業日の帯 ---------- */
+.status { background: var(--surface-kraft); padding: 32px var(--space-6); }
+.status .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-6) 32px;
+}
+.open-badge {
+  width: 112px;
+  height: 112px;
+  flex-shrink: 0;
+  border-radius: var(--radius-disc);
+  background: var(--enamel-green);
+  color: var(--on-sign);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.open-badge-en {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 32px;
+  letter-spacing: 0.06em;
+}
+.open-badge-jp { font-size: 13px; line-height: 20px; font-weight: 700; }
+.status-hours { display: flex; flex-direction: column; gap: 4px; flex: 1 1 280px; }
+.status-time {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 40px;
+  line-height: 44px;
+  letter-spacing: 0.01em;
+}
+.status-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
+
+/* ---------- セクション共通 ---------- */
+.section { padding: 80px var(--space-6); }
+.section-kraft { background: var(--surface-kraft); }
+.section-head { text-align: center; margin-bottom: var(--space-12); }
+.section-head .headline { margin-top: var(--space-2); }
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
+  gap: var(--space-12);
+  align-items: center;
+}
+
+/* ---------- お店のこと ---------- */
+.about-text { display: flex; flex-direction: column; gap: var(--space-4); }
+.about-lead { font-size: 24px; line-height: 40px; font-weight: 700; }
+
+/* ---------- メニュー ---------- */
+.menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: var(--space-6);
+}
+.item {
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.item .photo-slot { border: 0; border-bottom: 2px dashed var(--ink-muted); }
+.item-body {
+  padding: var(--space-4) var(--space-6) var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex-grow: 1;
+}
+.item-tag { align-self: flex-start; padding: 2px 0; }
+.item-tag-recommend {
+  background: var(--mustard);
+  color: var(--ink);
+  padding: 2px 10px;
+}
+.item-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-grow: 1;
+}
+.item-row .small { color: var(--ink-muted); }
+.price { white-space: nowrap; color: var(--sign-red); }
+.price-num {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 32px;
+}
+.price-unit { font-size: 13px; font-weight: 700; }
+.item-set {
+  background: var(--surface-kraft);
+  padding: var(--space-2) var(--space-4);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.menu-note {
+  margin-top: var(--space-6);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+
+/* ---------- 新店舗 ---------- */
+.newstore-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  align-items: flex-start;
+}
+.newstore-badge {
+  display: inline-block;
+  background: var(--mustard);
+  color: var(--ink);
+  padding: 6px 18px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 36px;
+  letter-spacing: 0.04em;
+  transform: rotate(-2deg);
+}
+.newstore-text .eyebrow { margin-top: var(--space-4); }
+.newstore-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(28px, 4vw, 36px);
+  line-height: 1.4;
+}
+.ns-list { list-style: none; padding: 0; width: 100%; }
+.ns-list li {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  display: flex;
+  gap: var(--space-4);
+  font-size: 15px;
+}
+.ns-list li:last-child { border-bottom: 1px solid var(--line); }
+.ns-list strong {
+  flex: 0 0 72px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--enamel-green);
+}
+.newstore-text .btn { margin-top: var(--space-2); }
+
+/* ---------- 店舗情報 ---------- */
+.info { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: var(--space-6); }
+.info-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  font-size: 15px;
+  line-height: 26px;
+}
+.info-table th,
+.info-table td {
+  padding: 12px var(--space-4);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.info-table tr:last-child th,
+.info-table tr:last-child td { border-bottom: 0; }
+.info-table th { width: 6.5em; white-space: nowrap; font-weight: 700; color: var(--ink-muted); }
+.map { display: flex; flex-direction: column; gap: var(--space-4); }
+.map-slot {
+  aspect-ratio: 4 / 3;
+  background: var(--teal);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-4);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 700;
+}
+.map-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
+.map-actions .cash-only { font-size: 16px; }
+
+/* ---------- フッター ---------- */
+.site-footer {
+  background: var(--ink);
+  color: var(--on-sign);
+  text-align: center;
+  padding: var(--space-12) var(--space-6);
+}
+.footer-logo {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 32px;
+  letter-spacing: 0.04em;
+}
+.site-footer p + p { margin-top: var(--space-2); }
+.site-footer .small { color: var(--surface-kraft); }
+.site-footer a { color: var(--on-sign); }
+
+/* ---------- スマートフォン ---------- */
+@media (max-width: 520px) {
+  .site-header .container { padding: 0 var(--space-4); }
+  .site-logo { font-size: 16px; }
+  .site-nav { gap: 0 12px; font-size: 12.5px; letter-spacing: 0.08em; }
+  .section { padding: 64px var(--space-6); }
+  .headline { font-size: 32px; line-height: 40px; }
+  .about-lead { font-size: 20px; line-height: 34px; }
+}
