@@ -182,6 +182,61 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 }
 .site-nav a:hover { color: var(--mustard); }
 
+/* ---------- ハンバーガーメニュー(幅 800px 以下・JS が動くときだけ) ---------- */
+.site-header { position: relative; }
+.nav-toggle { display: none; }
+@media (max-width: 800px) {
+  .site-header.has-js .nav-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--space-12);
+    height: var(--space-12);
+    padding: 0;
+    background: none;
+    border: 0;
+    color: var(--on-sign);
+    cursor: pointer;
+  }
+  .nav-toggle-bar,
+  .nav-toggle-bar::before,
+  .nav-toggle-bar::after {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: currentColor;
+    border-radius: 1px;
+    transition: transform 0.2s, background-color 0.2s;
+  }
+  .nav-toggle-bar { position: relative; }
+  .nav-toggle-bar::before,
+  .nav-toggle-bar::after { content: ""; position: absolute; left: 0; }
+  .nav-toggle-bar::before { top: -7px; }
+  .nav-toggle-bar::after { top: 7px; }
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bar { background: transparent; }
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bar::before { transform: translateY(7px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bar::after { transform: translateY(-7px) rotate(-45deg); }
+  .nav-toggle:focus-visible { outline: 2px solid var(--mustard); outline-offset: -2px; }
+
+  .site-header.has-js .site-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    flex-direction: column;
+    gap: 0;
+    padding: var(--space-2) var(--space-6) var(--space-4);
+    background: var(--enamel-green);
+    border-top: 1px solid rgba(240, 235, 224, 0.25);
+    font-size: 15px;
+  }
+  .site-header.has-js .site-nav.is-open { display: flex; }
+  .site-header.has-js .site-nav a { min-height: 52px; border-bottom: 1px solid rgba(240, 235, 224, 0.15); }
+  .site-header.has-js .site-nav a:last-child { border-bottom: 0; }
+}
+
 /* ---------- ヒーロー ---------- */
 .hero { padding: var(--space-12) var(--space-6); }
 .hero .container {
@@ -214,7 +269,7 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 }
 @media (max-width: 800px) {
   .hero .container { grid-template-columns: 1fr; gap: var(--space-6); }
-  .hero-art { aspect-ratio: 1254 / 1254; }
+  .hero-art { aspect-ratio: 1254 / 1254; order: -1; }
 }
 
 /* ---------- 営業日の帯 ---------- */
@@ -243,9 +298,11 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 }
 .status-hours { display: flex; flex-direction: column; justify-content: center; gap: 4px; min-width: 0; min-height: 128px; }
 @media (max-width: 800px) {
-  .status-main { grid-template-columns: auto minmax(0, 1fr); align-items: center; flex-basis: 100%; }
-  .open-badge { position: static; }
-  .open-badge img { position: static; display: block; height: 128px; width: auto; }
+  /* スマホ幅でも高さを合わせる。文字を小さくして文章の高さを抑える */
+  .status-main { grid-template-columns: var(--badge-w, 120px) minmax(0, 1fr); gap: var(--space-4); flex-basis: 100%; }
+  .status-hours { min-height: 0; gap: 2px; }
+  .status-main .status-time { font-size: 28px; line-height: 32px; }
+  .status-main .status-hours .small { font-size: 11px; line-height: 16px; }
 }
 .status-time {
   font-family: var(--font-display);
@@ -254,9 +311,10 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
   line-height: 44px;
   letter-spacing: 0.01em;
 }
-.status-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
+.status-actions { display: flex; flex-wrap: nowrap; align-items: center; gap: var(--space-4); }
 .status-actions { --action-h: 56px; }
-.status-actions .btn { min-height: var(--action-h); }
+.status-actions .btn { min-height: var(--action-h); min-width: 0; }
+.status-actions .cash-only-img { flex: 0 0 auto; }
 .cash-only-img { display: block; height: var(--action-h, var(--space-12)); width: auto; } /* ボタンと同じ高さ(.btn の min-height 既定 48px) */
 
 /* ---------- セクション共通 ---------- */
@@ -403,7 +461,9 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
   line-height: 20px;
   font-weight: 700;
 }
-.map-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
+.map-actions { display: flex; flex-wrap: nowrap; align-items: center; gap: var(--space-4); }
+.map-actions .btn { min-width: 0; }
+.map-actions .cash-only-img { flex: 0 0 auto; }
 
 /* ---------- フッター ---------- */
 .site-footer {
@@ -430,4 +490,9 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
   .section { padding: 64px var(--space-6); }
   .headline { font-size: 32px; line-height: 40px; }
   .about-lead { font-size: 20px; line-height: 34px; }
+  /* 狭い幅でも画像とボタンを一列に収める */
+  .status-actions { --action-h: 48px; gap: 12px; }
+  .status-actions .btn { padding: 0 12px; font-size: 14px; line-height: 20px; text-align: center; }
+  .map-actions { gap: 12px; }
+  .map-actions .btn { padding: 0 12px; font-size: 14px; line-height: 20px; text-align: center; }
 }

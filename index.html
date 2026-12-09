@@ -17,7 +17,8 @@
 <header class="site-header">
   <div class="container">
     <a class="site-logo" href="#top"><img src="images/bub_logo_gg.webp" alt="BUILD UP BURGER" width="2169" height="725"></a>
-    <nav class="site-nav" aria-label="ページ内リンク">
+    <button class="nav-toggle" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle-bar" aria-hidden="true"></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="ページ内リンク">
       <a href="#menu">MENU</a>
       <a href="#new">NEW STORE</a>
       <a href="#info">INFO</a>
@@ -216,13 +217,40 @@
     var mobile = window.matchMedia('(max-width: 800px)');
     function fit() {
       var box = text.parentElement;
-      if (mobile.matches || !img.naturalHeight) { box.style.removeProperty('--badge-w'); return; }
-      box.style.setProperty('--badge-w', (text.offsetHeight * img.naturalWidth / img.naturalHeight) + 'px');
+      if (!img.naturalHeight) { box.style.removeProperty('--badge-w'); return; }
+      var w = text.offsetHeight * img.naturalWidth / img.naturalHeight;
+      // スマホ幅では、文章の列が狭くなりすぎないようバッジの幅に上限・下限を付ける
+      if (mobile.matches) w = Math.min(Math.max(w, 96), 150);
+      box.style.setProperty('--badge-w', w + 'px');
     }
     new ResizeObserver(fit).observe(text);
     mobile.addEventListener('change', fit);
     img.addEventListener('load', fit);
     fit();
+  })();
+</script>
+<script>
+  // ハンバーガーメニュー: 幅 800px 以下でナビを開閉する
+  (function () {
+    var header = document.querySelector('.site-header');
+    var btn = header.querySelector('.nav-toggle');
+    var nav = header.querySelector('.site-nav');
+    var mobile = window.matchMedia('(max-width: 800px)');
+    header.classList.add('has-js');
+    function setOpen(open) {
+      nav.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+    }
+    btn.addEventListener('click', function () { setOpen(!nav.classList.contains('is-open')); });
+    nav.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('is-open')) { setOpen(false); btn.focus(); }
+    });
+    document.addEventListener('click', function (e) {
+      if (nav.classList.contains('is-open') && !header.contains(e.target)) setOpen(false);
+    });
+    mobile.addEventListener('change', function () { setOpen(false); });
   })();
 </script>
 </body>
