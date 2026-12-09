@@ -265,6 +265,9 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
   letter-spacing: 0.01em;
 }
 .status-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
+.status-actions { --action-h: 56px; }
+.status-actions .btn { min-height: var(--action-h); }
+.cash-only-img { display: block; height: var(--action-h); width: auto; } /* ボタンと同じ高さ */
 
 /* ---------- セクション共通 ---------- */
 .section { padding: 80px var(--space-6); }
